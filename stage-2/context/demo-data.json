@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "family": {
+    "name": "Семья на демо",
+    "members": [
+      "Мира",
+      "Лев",
+      "Ника"
+    ]
+  },
+  "tasks": [
+    {
+      "title": "Забрать ребёнка с занятий",
+      "place": "Вход в учебный центр",
+      "notes": "Встретить у стойки после занятия.",
+      "dueMinutes": 150,
+      "creator": 0,
+      "assignee": 1,
+      "status": "Pending"
+    },
+    {
+      "title": "Передать коробку с книгами",
+      "place": "Учебная мастерская",
+      "notes": "Коробка у входа.",
+      "dueMinutes": 240,
+      "creator": 1,
+      "assignee": 0,
+      "status": "Accepted"
+    },
+    {
+      "title": "Забрать материалы для поделок",
+      "place": "Пункт выдачи",
+      "notes": "",
+      "dueMinutes": -90,
+      "creator": 0,
+      "assignee": 2,
+      "status": "Declined"
+    },
+    {
+      "title": "Вернуть книгу",
+      "place": "Библиотека",
+      "notes": "",
+      "dueMinutes": -30,
+      "creator": 0,
+      "assignee": 1,
+      "status": "Completed"
+    }
+  ]
+}

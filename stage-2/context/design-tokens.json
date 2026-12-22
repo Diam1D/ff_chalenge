@@ -1,0 +1,39 @@
+{
+  "colors": {
+    "primary": "#4F46E5",
+    "success": "#16A34A",
+    "warning": "#D97706",
+    "error": "#DC2626",
+    "text-primary": "#0F172A",
+    "text-secondary": "#64748B",
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "border": "#E2E8F0"
+  },
+  "font": {
+    "family": "Inter",
+    "sizeBasePx": 16
+  },
+  "spacing": {
+    "unitPx": 4,
+    "scalePx": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40
+    ]
+  },
+  "radii": {
+    "controlPx": 12,
+    "cardPx": 16
+  },
+  "layout": {
+    "minimumViewportPx": 320,
+    "referenceViewportPx": 390,
+    "touchTargetPx": 44
+  }
+}
