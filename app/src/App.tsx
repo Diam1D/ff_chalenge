@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { FormEvent, ReactNode } from 'react'
+import type { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, Bell, CalendarDays, Check, ChevronRight, CircleAlert, CircleCheck,
   ClipboardList, Clock, Inbox, MapPin, Plus, Repeat2, Send, UserRound, Users, X,
@@ -79,11 +79,11 @@ function Today({ state, tasks, open, newTask }: {
       <div>
         <p className="date">{dateHeading.format(new Date())}</p>
         <h1 tabIndex={-1}>Сегодня</h1>
-        <p className="muted">Семья — одна команда</p>
+        <p className="muted">Передайте поручение — видно, кто принял и что готово.</p>
       </div>
       <button className="button primary" type="button" onClick={newTask}><Plus size={20} aria-hidden="true" />Новое поручение</button>
     </div>
-    {!tasks.length && <Empty>Поручений пока нет. Создайте первое семейное поручение.</Empty>}
+    {!tasks.length && <Empty>Поручений пока нет. Создайте первое — исполнитель получит запрос.</Empty>}
     {!!attention.length && <section aria-labelledby="attention"><h2 id="attention">Требуют внимания</h2><TaskList tasks={attention} state={state} open={open} /></section>}
     {!!active.length && <section aria-labelledby="active"><h2 id="active">В работе</h2><TaskList tasks={active} state={state} open={open} /></section>}
     {!!done.length && <section aria-labelledby="done"><h2 id="done">Выполнено</h2><TaskList tasks={done} state={state} open={open} /></section>}
@@ -94,7 +94,7 @@ function Setup({ create, loadDemo }: { create: (group: string, owner: string) =>
   const [group, setGroup] = useState('')
   const [owner, setOwner] = useState('')
   return <>
-    <header className="page-title"><h1 tabIndex={-1}>Семейная эстафета</h1><p className="muted">Создайте семью или попробуйте готовый пример.</p></header>
+    <header className="page-title"><h1 tabIndex={-1}>Семейная эстафета</h1><p className="muted">Семейные поручения: видно, кто принял и что готово.</p></header>
     <form className="panel form" onSubmit={event => { event.preventDefault(); create(group, owner) }}>
       <label>Название семьи<input value={group} onChange={event => setGroup(event.target.value)} required maxLength={MAX.name} /></label>
       <label>Ваше имя для демо<input value={owner} onChange={event => setOwner(event.target.value)} required maxLength={MAX.name} /></label>
@@ -248,7 +248,7 @@ function InboxView({ state, tasks, open }: { state: State; tasks: Task[]; open: 
   const requests = tasks.filter(task => task.status === 'Pending' && task.assigneeId === state.activeMemberId)
   return <>
     <header className="page-title"><h1 tabIndex={-1}>Входящие</h1><p className="muted">Запросы, которые ждут вашего ответа.</p></header>
-    {requests.length ? <TaskList tasks={requests} state={state} open={open} /> : <Empty>Входящих запросов пока нет.</Empty>}
+    {requests.length ? <TaskList tasks={requests} state={state} open={open} /> : <Empty>Входящих запросов пока нет. Когда вам передадут поручение, оно появится здесь.</Empty>}
   </>
 }
 
@@ -397,7 +397,14 @@ export function App() {
     }
   }
 
-  return <>
+  function ignoreDoubleClick(event: ReactMouseEvent<HTMLDivElement>) {
+    if (event.detail > 1 && (event.target as HTMLElement).closest('button')) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
+  }
+
+  return <div onClickCapture={ignoreDoubleClick}>
     <a className="skip-link" href="#main">К содержимому</a>
     <header className="top">
       <div className="top-inner">
@@ -414,7 +421,7 @@ export function App() {
       </div>
     </header>
     <div className="shell">
-      <div className="demo-note"><span>Демо-режим</span> Данные хранятся в этом браузере. Используйте вымышленные данные.</div>
+      <div className="demo-note"><span>Демо-режим</span> Данные хранятся в этом браузере.{state.family && ' Сменить участника можно вверху.'} Используйте вымышленные данные.</div>
       {!online && <p className="connection" role="status">Нет сети. Открытое демо продолжает работать локально.</p>}
       <main ref={main} id="main" tabIndex={-1}>
         {feedback && <p className={'feedback ' + feedback.type} role={feedback.type === 'error' ? 'alert' : 'status'}>{feedback.text}</p>}
@@ -428,5 +435,5 @@ export function App() {
         </button>)}
       </nav>}
     </div>
-  </>
+  </div>
 }

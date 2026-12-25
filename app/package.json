@@ -10,6 +10,7 @@
     "test": "vitest run src",
     "test:e2e": "playwright test",
     "build": "vite build",
+    "build:pages": "vite build --base=/ff_chalenge/ --outDir=../docs",
     "preview": "vite preview"
   },
   "dependencies": {
